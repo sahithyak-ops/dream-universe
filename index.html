@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/logo-mark.svg">
+    <title>Dream Universe — Aetherion</title>
+</head>
+<body>
+    <main class="app-shell" aria-label="Dream Universe exploration interface">
+        <header class="site-header">
+            <a class="brand-lockup" href="#explorer" aria-label="Dream Universe home">
+                <img class="brand-logo-horizontal" src="/logo.svg" alt="Dream Universe">
+            </a>
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a class="nav-link active" href="#explorer">Explore</a>
+                <button class="nav-link" id="generator-nav" type="button">World generator</button>
+                <button class="nav-link" id="archive-nav" type="button">Discovery archive</button>
+                <button class="nav-link" id="about-nav" type="button">About</button>
+            </nav>
+        </header>
+
+        <section id="explorer" class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="hero-kicker">A seeded atlas of fictional worlds</p>
+                <h1 id="hero-title">Explore the unknown.</h1>
+                <p class="hero-description">Generate a planet, study its environment, and follow the civilizations that emerge from it.</p>
+                <div class="hero-actions">
+                    <button id="hero-generate-button" class="hero-action secondary-action" type="button">Generate new planet</button>
+                    <button id="view-archive-button" class="hero-action text-action" type="button">View discovery archive <span aria-hidden="true">→</span></button>
+                </div>
+            </div>
+            <div class="hero-visual" aria-label="Interactive 3D planet visualization">
+                <div id="universe"></div>
+                <div class="visual-controls" aria-label="Planet view controls">
+                    <button id="camera-button" class="control-button" type="button"><span class="control-icon">◉</span><span>Reset view</span></button>
+                    <button id="rotation-button" class="control-button" type="button"><span class="control-icon">↻</span><span>Rotation <b>on</b></span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="world-section" aria-labelledby="current-world-heading">
+            <div class="section-heading">
+                <p class="section-kicker">Current observation</p>
+                <h2 id="current-world-heading">A world worth returning to.</h2>
+            </div>
+            <section class="planet-card panel">
+                <span class="eyebrow">Discovery 07 · Exoplanet</span>
+                <h2>Aetherion</h2>
+                <p class="planet-subtitle">The lavender world beyond the Veil</p>
+                <div class="rule"></div>
+                <dl class="planet-stats">
+                    <div><dt>Class</dt><dd>Crystalline</dd></div>
+                    <div><dt>Orbit</dt><dd>0.72 AU</dd></div>
+                    <div><dt>Status</dt><dd><i></i> Observed</dd></div>
+                </dl>
+                <button id="explore-button" class="primary-button" type="button">Explore planet <span aria-hidden="true">↗</span></button>
+            </section>
+            <section class="world-card panel" aria-labelledby="generator-heading">
+                <div class="panel-heading"><p class="section-kicker">World generator</p><h3 id="generator-heading">Chart the unknown</h3></div>
+                <div class="generator-controls">
+                    <label for="seed-input">Planet seed</label>
+                    <div class="seed-row"><input id="seed-input" class="seed-input" placeholder="Enter a seed" aria-label="Planet seed"><button id="copy-seed-button" class="mini-button" type="button">Copy seed</button></div>
+                    <button id="generate-button" class="primary-button" type="button">Generate planet</button>
+                </div>
+            </section>
+        </section>
+
+        <section class="feature-section" aria-labelledby="feature-heading">
+            <div class="section-heading"><p class="section-kicker">Atlas index</p><h2 id="feature-heading">Follow a world through time.</h2></div>
+            <div class="feature-rail">
+                <button class="feature-card" data-feature-tab="overview" type="button"><span class="feature-index">01</span><strong>Planetary overview</strong><small>Atmosphere, climate and resources</small></button>
+                <button class="feature-card" data-feature-tab="ecosystem" type="button"><span class="feature-index">02</span><strong>Life and ecosystems</strong><small>Species shaped by their world</small></button>
+                <button class="feature-card" data-feature-tab="civilization" type="button"><span class="feature-index">03</span><strong>Civilizations</strong><small>Culture, technology and energy</small></button>
+                <button class="feature-card" data-feature-tab="language" type="button"><span class="feature-index">04</span><strong>Languages</strong><small>Words from intelligent life</small></button>
+                <button class="feature-card" data-feature-tab="history" type="button"><span class="feature-index">05</span><strong>Planetary history</strong><small>Events across deep time</small></button>
+                <button class="feature-card" data-feature-tab="evolution" type="button"><span class="feature-index">06</span><strong>World evolution</strong><small>Guide the next era</small></button>
+            </div>
+        </section>
+
+        <section id="archive-section" class="archive-card panel" aria-labelledby="archive-heading">
+            <div class="archive-head"><div><p class="section-kicker">Your atlas</p><h2 id="archive-heading">Discovery archive</h2></div><button id="archive-toggle" class="mini-button" type="button">Collapse archive</button></div>
+            <label for="archive-search">Search saved discoveries</label>
+            <input id="archive-search" class="archive-search" placeholder="Search by name, category or seed" aria-label="Search discoveries">
+            <div id="archive-list" class="archive-list"></div>
+        </section>
+
+        <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+        <footer class="site-footer"><span>Dream Universe</span><span>Fictional worlds · Seeded exploration</span></footer>
+    </main>
+
+    <div id="dossier" class="dossier-overlay" aria-hidden="true">
+        <article class="dossier panel">
+            <button id="dossier-close" class="dossier-close" aria-label="Close dossier">×</button>
+            <span class="eyebrow">Planetary dossier</span><h2 id="dossier-title">Aetherion</h2>
+            <p id="dossier-report" class="dossier-report"></p>
+            <div id="dossier-details" class="dossier-details"></div>
+            <div class="dossier-tabs" role="tablist" aria-label="Planet dossier sections">
+                <button class="dossier-tab active" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+                <button class="dossier-tab" data-tab="ecosystem" role="tab" aria-selected="false">Ecosystem</button>
+                <button class="dossier-tab" data-tab="civilization" role="tab" aria-selected="false">Civilization</button>
+                <button class="dossier-tab" data-tab="language" role="tab" aria-selected="false">Language</button>
+                <button class="dossier-tab" data-tab="history" role="tab" aria-selected="false">History</button>
+                <button class="dossier-tab" data-tab="evolution" role="tab" aria-selected="false">Evolution</button>
+            </div>
+            <div id="dossier-tab-content" class="dossier-tab-content"></div>
+            <button id="save-discovery-button" class="primary-button" type="button">Save discovery <span aria-hidden="true">＋</span></button>
+        </article>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
